@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101e3c">
+  <meta name="description" content="Master Book — appointments made masterful. Discover services, connect with professionals and manage appointments.">
+  <title>Master Book — Appointments Made Masterful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home" aria-label="Master Book home">
+      <img src="assets/master-book-logo.png" alt="Master Book logo">
+      <span class="brand-copy"><strong>Master<span>Book</span></strong><small>APPOINTMENTS MADE MASTERFUL</small></span>
+    </a>
+    <nav id="mainNav" class="main-nav">
+      <button data-view="home" class="nav-link active">Home</button>
+      <button data-view="discover" class="nav-link">Discover</button>
+      <button data-view="business" class="nav-link">For businesses</button>
+    </nav>
+    <div class="top-actions">
+      <button id="loginOpen" class="btn btn-quiet">Log in</button>
+      <button id="signupOpen" class="btn btn-gold">Get started <span>↗</span></button>
+      <button id="menuToggle" class="menu-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR TIME. BETTER ORGANISED.</div>
+          <h1>Make every<br>appointment <em>count.</em></h1>
+          <p class="hero-lead">A smarter way to discover trusted professionals, book the time that works for you and keep every appointment in one place.</p>
+          <div class="hero-actions">
+            <button class="btn btn-gold btn-large" data-view="discover">Find an appointment <span>↗</span></button>
+            <button class="btn btn-outline btn-large" data-view="business">Grow your business</button>
+          </div>
+          <div class="hero-proof"><span class="proof-icon">✓</span> Simple booking <i></i> Clear schedules <i></i> More control</div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="hero-card main-glass">
+            <div class="mini-top"><span class="mini-dot"></span><span>YOUR SCHEDULE</span><b>LIVE</b></div>
+            <div class="hero-card-title">A clearer way<br>to plan your day.</div>
+            <div class="calendar-head"><span>UPCOMING</span><span>THIS WEEK</span></div>
+            <div class="appointment-preview"><div class="date-tile"><b>18</b><small>DEC</small></div><div><b>Investment consultation</b><small>10:30 AM · 45 minutes</small></div><span class="check-mark">✓</span></div>
+            <div class="appointment-preview"><div class="date-tile blue"><b>19</b><small>DEC</small></div><div><b>Planning session</b><small>2:00 PM · 60 minutes</small></div><span class="check-mark">✓</span></div>
+            <div class="card-foot"><span>YOUR TIME, UNDER CONTROL</span><span>MB / 01</span></div>
+          </div>
+          <div class="floating-chip chip-one"><span>✦</span> Book with confidence</div>
+          <div class="floating-chip chip-two"><span>◷</span> Your schedule, simplified</div>
+        </div>
+      </div>
+      <section class="trust-strip"><div class="wrap trust-inner"><span>ONE PLATFORM</span><b>Discover</b><i></i><b>Book</b><i></i><b>Manage</b><i></i><b>Connect</b></div></section>
+      <section class="section wrap">
+        <div class="section-heading"><div><div class="eyebrow">HOW MASTER BOOK WORKS</div><h2>Less back-and-forth.<br><em>More getting things done.</em></h2></div><p>Everything you need to move from searching for a service to having a confirmed appointment.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">⌕</div><span>01 / DISCOVER</span><h3>Find the right professional</h3><p>Explore businesses and services, compare details and find a consultation that suits your needs.</p></article>
+          <article class="feature-card featured"><div class="feature-icon">◷</div><span>02 / BOOK</span><h3>Choose a time that works</h3><p>See available appointment times and book directly without waiting for a reply.</p></article>
+          <article class="feature-card"><div class="feature-icon">▦</div><span>03 / MANAGE</span><h3>Keep everything organised</h3><p>View upcoming appointments and manage your schedule from one simple dashboard.</p></article>
+        </div>
+      </section>
+      <section class="business-cta"><div class="wrap cta-inner"><div><div class="eyebrow light">FOR SERVICE PROVIDERS</div><h2>Your expertise.<br><em>A more professional way to meet.</em></h2><p>Give clients a simple way to discover your services and book time with you.</p></div><button class="btn btn-gold btn-large" data-view="business">Explore business tools ↗</button></div></section>
+    </section>
+
+    <section id="view-discover" class="view wrap page-view">
+      <div class="page-intro"><div class="eyebrow">DISCOVER SERVICES</div><h1>Find your next<br><em>appointment.</em></h1><p>Search businesses and explore the services they offer.</p></div>
+      <div class="search-panel"><input id="businessSearch" type="search" placeholder="Search by business, service or category…"><button id="searchBtn" class="btn btn-blue">Search</button></div>
+      <div id="businessResults" class="business-grid"><div class="empty-state">Sign in or browse to load available businesses.</div></div>
+    </section>
+
+    <section id="view-business" class="view wrap page-view">
+      <div class="page-intro"><div class="eyebrow">MASTER BOOK FOR BUSINESS</div><h1>Run your schedule.<br><em>Grow with confidence.</em></h1><p>Bring your services, availability and client appointments together in one professional workspace.</p></div>
+      <div class="business-benefits">
+        <article><span>01</span><h3>Showcase your services</h3><p>Create a business profile and list the consultations or services clients can book.</p></article>
+        <article><span>02</span><h3>Control your availability</h3><p>Set weekly opening hours and manage your appointment calendar.</p></article>
+        <article><span>03</span><h3>Manage every booking</h3><p>See client appointments and keep your schedule organised.</p></article>
+      </div>
+      <div class="center-cta"><button id="businessStart" class="btn btn-gold btn-large">Create your business account ↗</button><p>Already registered? Log in to open your dashboard.</p></div>
+    </section>
+
+    <section id="view-dashboard" class="view wrap page-view">
+      <div class="dashboard-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1 id="dashboardTitle">Dashboard</h1><p id="dashboardSubtitle">Manage your Master Book activity.</p></div><button id="logoutBtn" class="btn btn-outline">Log out</button></div>
+      <div id="dashboardContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><strong>Master<span>Book</span></strong><p>Appointments made masterful.</p></div><div class="footer-links"><button data-view="home">Home</button><button data-view="discover">Discover</button><button data-view="business">For businesses</button></div><small>© <span id="year"></span> Master Book. All rights reserved.</small></div></footer>
+
+  <div id="authModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card"><button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="modal-logo"><img src="assets/master-book-logo.png" alt=""></div>
+      <div class="eyebrow" id="authEyebrow">WELCOME TO MASTER BOOK</div><h2 id="authTitle">Your next appointment starts here.</h2>
+      <div class="auth-tabs"><button id="showLogin" class="selected">Log in</button><button id="showSignup">Create account</button></div>
+      <form id="authForm">
+        <label id="nameLabel" class="hidden">Full name<input id="fullName" autocomplete="name" placeholder="Your full name"></label>
+        <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button id="authSubmit" class="btn btn-gold btn-large full-width" type="submit">Log in</button>
+      </form>
+      <p class="fine-print">By continuing, you agree to use Master Book responsibly. Account verification may be required.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
